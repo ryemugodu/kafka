@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: kafka-producer-service
+  profiles:
+    active: local
+
+---
+# Local profile - run against local Kafka broker
+spring:
+  config:
+    activate:
+      on-profile: local
+
+server:
+  port: 8081
+
+kafka:
+  bootstrap-servers: localhost:9092
+  topic:
+    order-events: order-events-topic
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+---
+# Prod profile - self-managed Kafka on EC2 in AWS
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+server:
+  port: 8081
+
+kafka:
+  # Replace with your EC2 Kafka broker(s) private DNS or IPs
+  # Example (cluster):
+  # bootstrap-servers: broker1.kafka.internal:9092,broker2.kafka.internal:9092,broker3.kafka.internal:9092
+  bootstrap-servers: broker1.kafka.internal:9092
+  topic:
+    order-events: order-events-topic
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
